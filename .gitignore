@@ -1,0 +1,27 @@
+# Promptfoo cache and output
+output/
+.promptfoo/
+cache/
+
+# Dependencies
+node_modules/
+
+# Environment variables (IMPORTANT - contains API keys!)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Temporary files
+*.tmp
+*.swp
+*~

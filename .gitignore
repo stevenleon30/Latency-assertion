@@ -2,6 +2,7 @@
 output/
 .promptfoo/
 cache/
+results.json
 
 # Dependencies
 node_modules/

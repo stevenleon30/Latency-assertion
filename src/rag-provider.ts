@@ -1,39 +1,46 @@
+import 'dotenv/config';
 import Anthropic from '@anthropic-ai/sdk';
-import { retrieve } from './retriever';
+import { retrieve } from './retriever.js';
 
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
+const anthropic = new Anthropic();
 
-export default async function ragProvider(prompt: string) {
-  const startRetrieval = Date.now();
-  const docs = retrieve(prompt, 3);
-  const retrievalMs = Date.now() - startRetrieval;
+class RagProvider {
+  id() {
+    return 'cafe-rag';
+  }
 
-  const context = docs.length > 0
-    ? docs.map(d => `[${d.id}] ${d.text}`).join('\n')
-    : 'No relevant context found.';
+  async callApi(prompt: string) {
+    const startRetrieval = Date.now();
+    const docs = retrieve(prompt, 3);
+    const retrievalMs = Date.now() - startRetrieval;
 
-  const startGen = Date.now();
-  const res = await anthropic.messages.create({
-    model: 'claude-sonnet-4-6',
-    max_tokens: 300,
-    messages: [{
-      role: 'user',
-      content: `Answer the customer's question using ONLY the context below. If the answer isn't in the context, say "I don't have that information."\n\nContext:\n${context}\n\nQuestion: ${prompt}`,
-    }],
-  });
-  const generationMs = Date.now() - startGen;
+    const context = docs.length > 0
+      ? docs.map(d => `[${d.id}] ${d.text}`).join('\n')
+      : 'No relevant context found.';
 
-  const text = res.content[0].type === 'text' ? res.content[0].text : '';
+    const startGen = Date.now();
+    const res = await anthropic.messages.create({
+      model: 'claude-sonnet-4-6',
+      max_tokens: 1300,
+      messages: [{
+        role: 'user',
+        content: `Answer the customer's question using ONLY the context below. If the answer isn't in the context, say "I don't have that information."\n\nContext:\n${context}\n\nQuestion: ${prompt}`,
+      }],
+    });
+    const generationMs = Date.now() - startGen;
 
-  return {
-    output: text,
-    metadata: {
-      retrievalMs,
-      generationMs,
-      totalMs: retrievalMs + generationMs,
-      retrievedDocs: docs.map(d => d.id),
-    },
-  };
+    const text = res.content[0].type === 'text' ? res.content[0].text : '';
+
+    return {
+      output: text,
+      metadata: {
+        retrievalMs,
+        generationMs,
+        totalMs: retrievalMs + generationMs,
+        retrievedDocs: docs.map(d => d.id),
+      },
+    };
+  }
 }
+
+export default RagProvider;

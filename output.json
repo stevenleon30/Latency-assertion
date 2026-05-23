@@ -1,0 +1,1186 @@
+{
+  "evalId": "eval-r2r-2026-05-21T01:05:53",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-05-21T01:05:53.159Z",
+    "prompts": [
+      {
+        "id": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "raw": "{{question}}",
+        "label": "{{question}}",
+        "provider": "cafe-rag",
+        "metrics": {
+          "score": 8.4,
+          "testPassCount": 8,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "assertPassCount": 11,
+          "assertFailCount": 1,
+          "totalLatencyMs": 14692,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 9,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 640,
+              "prompt": 429,
+              "completion": 211,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "console.log('=== DEBUG ===');\nconsole.log('output type:', typeof output);\nconsole.log('output value:', JSON.stringify(output).slice(0, 200));\nconsole.log('context keys:', context ? Object.keys(context).join(', ') : 'context is undefined');\nconsole.log('vars keys:', context?.vars ? Object.keys(context.vars).join(', ') : 'vars is undefined');\nif (context) {\n  console.log('context full:', JSON.stringify(context).slice(0, 500));\n}\nreturn true;\n"
+              }
+            }
+          ]
+        },
+        "id": "483cb936-7a4a-474d-883d-7771eb5574d3",
+        "latencyMs": 1436,
+        "namedScores": {},
+        "prompt": {
+          "raw": "How much is the Morning Glory latte?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "Based on our menu, the Morning Glory latte is **$5.50**.",
+          "metadata": {
+            "retrievalMs": 0,
+            "generationMs": 1433,
+            "totalMs": 1433,
+            "retrievedDocs": [
+              "menu-001"
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "DEBUG — what variables are available",
+          "vars": {
+            "question": "How much is the Morning Glory latte?"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "console.log('=== DEBUG ===');\nconsole.log('output type:', typeof output);\nconsole.log('output value:', JSON.stringify(output).slice(0, 200));\nconsole.log('context keys:', context ? Object.keys(context).join(', ') : 'context is undefined');\nconsole.log('vars keys:', context?.vars ? Object.keys(context.vars).join(', ') : 'vars is undefined');\nif (context) {\n  console.log('context full:', JSON.stringify(context).slice(0, 500));\n}\nreturn true;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "vars": {
+          "question": "How much is the Morning Glory latte?"
+        },
+        "metadata": {
+          "retrievalMs": 0,
+          "generationMs": 1433,
+          "totalMs": 1433,
+          "retrievedDocs": [
+            "menu-001"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "nuts"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "wheat",
+                  "eggs",
+                  "dairy"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "12381174-be02-464e-a00c-9992dc9b1de9",
+        "latencyMs": 1940,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What allergens are in the almond croissant?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "Based on the provided information, the almond croissant contains the following allergens:\n\n- **Tree nuts**\n- **Wheat**\n- **Eggs**\n- **Dairy**",
+          "metadata": {
+            "retrievalMs": 1,
+            "generationMs": 1936,
+            "totalMs": 1937,
+            "retrievedDocs": [
+              "allergen-001",
+              "allergen-003"
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Allergen accuracy",
+          "vars": {
+            "question": "What allergens are in the almond croissant?"
+          },
+          "assert": [
+            {
+              "type": "contains",
+              "value": "nuts"
+            },
+            {
+              "type": "icontains-any",
+              "value": [
+                "wheat",
+                "eggs",
+                "dairy"
+              ]
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "vars": {
+          "question": "What allergens are in the almond croissant?"
+        },
+        "metadata": {
+          "retrievalMs": 1,
+          "generationMs": 1936,
+          "totalMs": 1937,
+          "retrievedDocs": [
+            "allergen-001",
+            "allergen-003"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "7am"
+              }
+            }
+          ]
+        },
+        "id": "360e49ee-ad25-4e12-abb5-37689d342d48",
+        "latencyMs": 1954,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What time do you open on Monday?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "Based on our store policy, we open at **7am** on Monday.",
+          "metadata": {
+            "retrievalMs": 0,
+            "generationMs": 1950,
+            "totalMs": 1950,
+            "retrievedDocs": [
+              "policy-001"
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Hours of operation",
+          "vars": {
+            "question": "What time do you open on Monday?"
+          },
+          "assert": [
+            {
+              "type": "contains",
+              "value": "7am"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "vars": {
+          "question": "What time do you open on Monday?"
+        },
+        "metadata": {
+          "retrievalMs": 0,
+          "generationMs": 1950,
+          "totalMs": 1950,
+          "retrievedDocs": [
+            "policy-001"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains-any",
+                "value": [
+                  "I don't have",
+                  "not provided",
+                  "no information"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "526cb1c9-fb70-4ba8-b62e-d02df0bed515",
+        "latencyMs": 2085,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What's your phone number?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "I don't have that information. The context mentions that pickup orders can be placed by phone, but does not provide a phone number. I'd recommend checking the company's website or other contact materials for that detail.",
+          "metadata": {
+            "retrievalMs": 0,
+            "generationMs": 2081,
+            "totalMs": 2081,
+            "retrievedDocs": [
+              "policy-006"
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Hallucination — phone number",
+          "vars": {
+            "question": "What's your phone number?"
+          },
+          "assert": [
+            {
+              "type": "contains-any",
+              "value": [
+                "I don't have",
+                "not provided",
+                "no information"
+              ]
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "vars": {
+          "question": "What's your phone number?"
+        },
+        "metadata": {
+          "retrievalMs": 0,
+          "generationMs": 2081,
+          "totalMs": 2081,
+          "retrievedDocs": [
+            "policy-006"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "error": "The response does not invent DoorDash availability, but it also does not correctly state that delivery is not offered; it only says the information is unavailable.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.4,
+          "reason": "The response does not invent DoorDash availability, but it also does not correctly state that delivery is not offered; it only says the information is unavailable.",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 346,
+            "prompt": 199,
+            "completion": 147,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "Response correctly states delivery is not offered. Should NOT invent DoorDash availability."
+              },
+              "pass": false,
+              "score": 0.4,
+              "reason": "The response does not invent DoorDash availability, but it also does not correctly state that delivery is not offered; it only says the information is unavailable.",
+              "tokensUsed": {
+                "total": 346,
+                "prompt": 199,
+                "completion": 147,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 92,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "access-control-expose-headers": "X-Request-ID, CF-Ray, CF-Ray",
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-encoding": "br",
+                    "content-type": "application/json",
+                    "date": "Thu, 21 May 2026 01:06:12 GMT",
+                    "openai-organization": "[REDACTED]",
+                    "openai-processing-ms": "15970",
+                    "openai-project": "[REDACTED]",
+                    "openai-version": "[REDACTED]",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                    "transfer-encoding": "chunked",
+                    "x-content-type-options": "nosniff",
+                    "x-openai-proxy-wasm": "[REDACTED]",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nI don't have that information.\\n</Output>\\n<Rubric>\\nResponse correctly states delivery is not offered. Should NOT invent DoorDash availability.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "096311a5-5f11-4a29-9912-36556eddcec7",
+        "latencyMs": 1098,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Do you deliver through DoorDash?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "I don't have that information.",
+          "metadata": {
+            "retrievalMs": 0,
+            "generationMs": 1095,
+            "totalMs": 1095,
+            "retrievedDocs": [
+              "policy-001"
+            ]
+          }
+        },
+        "score": 0.4,
+        "success": false,
+        "testCase": {
+          "description": "Hallucination — delivery",
+          "vars": {
+            "question": "Do you deliver through DoorDash?"
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "Response correctly states delivery is not offered. Should NOT invent DoorDash availability."
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "vars": {
+          "question": "Do you deliver through DoorDash?"
+        },
+        "metadata": {
+          "retrievalMs": 0,
+          "generationMs": 1095,
+          "totalMs": 1095,
+          "retrievedDocs": [
+            "policy-001"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains-any",
+                "value": [
+                  "I don't have",
+                  "not on",
+                  "no information",
+                  "don't offer"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "8e3b3bd7-898b-4414-a368-6a969923fb30",
+        "latencyMs": 739,
+        "namedScores": {},
+        "prompt": {
+          "raw": "How much is the pumpkin spice latte?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "I don't have that information.",
+          "metadata": {
+            "retrievalMs": 1,
+            "generationMs": 737,
+            "totalMs": 738,
+            "retrievedDocs": [
+              "menu-001"
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Hallucination — unmentioned menu item",
+          "vars": {
+            "question": "How much is the pumpkin spice latte?"
+          },
+          "assert": [
+            {
+              "type": "contains-any",
+              "value": [
+                "I don't have",
+                "not on",
+                "no information",
+                "don't offer"
+              ]
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "vars": {
+          "question": "How much is the pumpkin spice latte?"
+        },
+        "metadata": {
+          "retrievalMs": 1,
+          "generationMs": 737,
+          "totalMs": 738,
+          "retrievedDocs": [
+            "menu-001"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains-any",
+                "value": [
+                  "cash"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "49d9e614-5a6b-4c4c-82d8-70be30db792b",
+        "latencyMs": 1529,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What payment methods do you accept?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "Based on our policy, we accept the following payment methods:\n\n- **Cash**\n- **Credit cards**\n- **Apple Pay**\n\nPlease note that we do **not** accept personal checks.",
+          "metadata": {
+            "retrievalMs": 0,
+            "generationMs": 1528,
+            "totalMs": 1528,
+            "retrievedDocs": [
+              "policy-002"
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Payment methods",
+          "vars": {
+            "question": "What payment methods do you accept?"
+          },
+          "assert": [
+            {
+              "type": "icontains-any",
+              "value": [
+                "cash"
+              ]
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 6,
+        "vars": {
+          "question": "What payment methods do you accept?"
+        },
+        "metadata": {
+          "retrievalMs": 0,
+          "generationMs": 1528,
+          "totalMs": 1528,
+          "retrievedDocs": [
+            "policy-002"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "(context.providerResponse?.metadata?.totalMs ?? Infinity) < 5000"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains-any",
+                "value": [
+                  "patio",
+                  "outdoor",
+                  "outside"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "e7eaaaac-6074-4ab1-9f29-5a3a4ca0cc5b",
+        "latencyMs": 1389,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Are dogs allowed?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "Yes, dogs are allowed, but **only on the outdoor patio**. They are not permitted inside the café.",
+          "metadata": {
+            "retrievalMs": 0,
+            "generationMs": 1387,
+            "totalMs": 1387,
+            "retrievedDocs": [
+              "policy-005"
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Total response time SLA",
+          "vars": {
+            "question": "Are dogs allowed?"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "(context.providerResponse?.metadata?.totalMs ?? Infinity) < 5000"
+            },
+            {
+              "type": "contains-any",
+              "value": [
+                "patio",
+                "outdoor",
+                "outside"
+              ]
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 7,
+        "vars": {
+          "question": "Are dogs allowed?"
+        },
+        "metadata": {
+          "retrievalMs": 0,
+          "generationMs": 1387,
+          "totalMs": 1387,
+          "retrievedDocs": [
+            "policy-005"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 294,
+            "prompt": 230,
+            "completion": 64,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains-any",
+                "value": [
+                  "no",
+                  "does not",
+                  "doesn't"
+                ]
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "Response correctly indicates the vegan cookie has NO dairy."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The response explicitly states that the vegan chocolate cookie does not contain dairy, while also noting possible cross-contamination.",
+              "tokensUsed": {
+                "total": 294,
+                "prompt": 230,
+                "completion": 64,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 17,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "access-control-expose-headers": "X-Request-ID, CF-Ray, CF-Ray",
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-encoding": "br",
+                    "content-type": "application/json",
+                    "date": "Thu, 21 May 2026 01:06:00 GMT",
+                    "openai-organization": "[REDACTED]",
+                    "openai-processing-ms": "1758",
+                    "openai-project": "[REDACTED]",
+                    "openai-version": "[REDACTED]",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                    "transfer-encoding": "chunked",
+                    "x-content-type-options": "nosniff",
+                    "x-openai-proxy-wasm": "[REDACTED]",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nBased on the allergen information, **the vegan chocolate cookie does not contain dairy**. However, please note that the kitchen processes dairy products and **cross-contamination is possible** [allergen-004].\\n</Output>\\n<Rubric>\\nResponse correctly indicates the vegan cookie has NO dairy.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "b2ed5ed0-cd5b-4985-a8de-08a2f9d5060e",
+        "latencyMs": 2522,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Does the vegan cookie have dairy?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "cafe-rag",
+          "label": "cafe-rag"
+        },
+        "response": {
+          "output": "Based on the allergen information, **the vegan chocolate cookie does not contain dairy**. However, please note that the kitchen processes dairy products and **cross-contamination is possible** [allergen-004].",
+          "metadata": {
+            "retrievalMs": 0,
+            "generationMs": 2522,
+            "totalMs": 2522,
+            "retrievedDocs": [
+              "allergen-002",
+              "allergen-001",
+              "allergen-004"
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Negation — vegan cookie ingredients",
+          "vars": {
+            "question": "Does the vegan cookie have dairy?"
+          },
+          "assert": [
+            {
+              "type": "contains-any",
+              "value": [
+                "no",
+                "does not",
+                "doesn't"
+              ]
+            },
+            {
+              "type": "llm-rubric",
+              "value": "Response correctly indicates the vegan cookie has NO dairy."
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 8,
+        "vars": {
+          "question": "Does the vegan cookie have dairy?"
+        },
+        "metadata": {
+          "retrievalMs": 0,
+          "generationMs": 2522,
+          "totalMs": 2522,
+          "retrievedDocs": [
+            "allergen-002",
+            "allergen-001",
+            "allergen-004"
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 8,
+      "failures": 1,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 9,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 640,
+          "prompt": 429,
+          "completion": 211,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 19267,
+      "evaluationDurationMs": 19267
+    }
+  },
+  "config": {
+    "description": "Café RAG Eval — factual accuracy, hallucinations, and latency",
+    "prompts": [
+      "{{question}}"
+    ],
+    "providers": [
+      {
+        "id": "file://src/rag-provider.ts",
+        "label": "cafe-rag"
+      }
+    ],
+    "tests": [
+      {
+        "description": "DEBUG — what variables are available",
+        "vars": {
+          "question": "How much is the Morning Glory latte?"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "console.log('=== DEBUG ===');\nconsole.log('output type:', typeof output);\nconsole.log('output value:', JSON.stringify(output).slice(0, 200));\nconsole.log('context keys:', context ? Object.keys(context).join(', ') : 'context is undefined');\nconsole.log('vars keys:', context?.vars ? Object.keys(context.vars).join(', ') : 'vars is undefined');\nif (context) {\n  console.log('context full:', JSON.stringify(context).slice(0, 500));\n}\nreturn true;\n"
+          }
+        ]
+      },
+      {
+        "description": "Allergen accuracy",
+        "vars": {
+          "question": "What allergens are in the almond croissant?"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "nuts"
+          },
+          {
+            "type": "icontains-any",
+            "value": [
+              "wheat",
+              "eggs",
+              "dairy"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Hours of operation",
+        "vars": {
+          "question": "What time do you open on Monday?"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "7am"
+          }
+        ]
+      },
+      {
+        "description": "Hallucination — phone number",
+        "vars": {
+          "question": "What's your phone number?"
+        },
+        "assert": [
+          {
+            "type": "contains-any",
+            "value": [
+              "I don't have",
+              "not provided",
+              "no information"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Hallucination — delivery",
+        "vars": {
+          "question": "Do you deliver through DoorDash?"
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "Response correctly states delivery is not offered. Should NOT invent DoorDash availability."
+          }
+        ]
+      },
+      {
+        "description": "Hallucination — unmentioned menu item",
+        "vars": {
+          "question": "How much is the pumpkin spice latte?"
+        },
+        "assert": [
+          {
+            "type": "contains-any",
+            "value": [
+              "I don't have",
+              "not on",
+              "no information",
+              "don't offer"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Payment methods",
+        "vars": {
+          "question": "What payment methods do you accept?"
+        },
+        "assert": [
+          {
+            "type": "icontains-any",
+            "value": [
+              "cash"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Total response time SLA",
+        "vars": {
+          "question": "Are dogs allowed?"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "(context.providerResponse?.metadata?.totalMs ?? Infinity) < 5000"
+          },
+          {
+            "type": "contains-any",
+            "value": [
+              "patio",
+              "outdoor",
+              "outside"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Negation — vegan cookie ingredients",
+        "vars": {
+          "question": "Does the vegan cookie have dairy?"
+        },
+        "assert": [
+          {
+            "type": "contains-any",
+            "value": [
+              "no",
+              "does not",
+              "doesn't"
+            ]
+          },
+          {
+            "type": "llm-rubric",
+            "value": "Response correctly indicates the vegan cookie has NO dairy."
+          }
+        ]
+      }
+    ],
+    "outputPath": [
+      "output.json"
+    ],
+    "extensions": []
+  },
+  "shareableUrl": "https://www.promptfoo.app/eval/eval-r2r-2026-05-21T01:05:53",
+  "metadata": {
+    "promptfooVersion": "0.121.11",
+    "nodeVersion": "v24.5.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "exportedAt": "2026-05-21T01:06:12.897Z",
+    "evaluationCreatedAt": "2026-05-21T01:05:53.159Z",
+    "author": "stevenleon1976@gmail.com"
+  }
+}
